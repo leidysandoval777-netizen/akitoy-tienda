@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> AkiToy - Juguetes Didácticos & Montessori</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Quicksand & Nunito para una estética infantil amigable y redondeada -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome para iconos limpios -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Nunito', 'sans-serif'],
+            display: ['Quicksand', 'sans-serif'],
+          },
+          colors: {
+            pastel: {
+              bg: '#FDF6F6',
+              pink: '#F9E4E4',
+              salmon: '#E6A99E',
+              salmonDark: '#D58F83',
+              blue: '#D8EBF2',
+              blueSoft: '#EAF4F8',
+              mint: '#DCF0E8',
+              yellow: '#FDF3D7',
+              lavender: '#EBE6F5',
+              wood: '#DFC3A3',
+              woodDark: '#B89572',
+              text: '#3B2F2F',
+              muted: '#6E5F5F'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FDF6F6;
+      color: #3B2F2F;
+      overflow-x: hidden;
+    }
+
+    /* Animación flotante suave para elementos decorativos */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(2deg); }
+    }
+
+    .animate-float {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    .animate-float-delayed {
+      animation: floatSlow 7s ease-in-out 2s infinite;
+    }
+
+    /* Sombra suave estilo tarjeta Montessori */
+    .soft-card {
+      box-shadow: 0 10px 25px -5px rgba(184, 149, 114, 0.12), 0 4px 10px -2px rgba(230, 169, 158, 0.08);
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .soft-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 30px -10px rgba(184, 149, 114, 0.22), 0 8px 15px -4px rgba(230, 169, 158, 0.15);
+    }
+
+    /* Scrollbar personalizado suave */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FDF6F6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #E6A99E;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="relative min-h-screen flex flex-col selection:bg-pastel-salmon selection:text-white">
+
+  <!-- DECORACIONES DE FONDO SUTILES (Nubes, estrellas y bloques pastel) -->
+  <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden opacity-75" aria-hidden="true">
+    <!-- Nube izquierda superior -->
+    <svg class="absolute top-32 -left-8 w-36 h-24 text-pastel-blue animate-float" viewBox="0 0 120 70" fill="none">
+      <path d="M25 60H95C106.046 60 115 51.0457 115 40C115 29.6634 107.159 21.1585 97.1045 20.109C93.8398 9.61992 84.0537 2 72.5 2C62.1333 2 53.2041 8.13337 49.1465 16.9532C46.3646 15.7026 43.2683 15 40 15C28.402 15 19 24.402 19 36C19 36.8548 19.0511 37.6976 19.1506 38.5257C11.1574 40.5313 5 47.7689 5 56.5C5 58.433 6.567 60 8.5 60H25Z" fill="#E3F2F8" stroke="#C5DFEA" stroke-width="2"/>
+    </svg>
+    <!-- Estrella amarilla izquierda -->
+    <svg class="absolute top-28 left-24 w-7 h-7 animate-float-delayed" viewBox="0 0 24 24" fill="#FCE8A6" stroke="#E5C97B" stroke-width="1.5">
+      <path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z" stroke-linejoin="round"/>
+    </svg>
+    <!-- Estrella menta izquierda -->
+    <svg class="absolute top-72 left-28 w-6 h-6 animate-float" viewBox="0 0 24 24" fill="#D5EFE5" stroke="#AAD4C4" stroke-width="1.5">
+      <path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z" stroke-linejoin="round"/>
+    </svg>
+    <!-- Nube derecha superior -->
+    <svg class="absolute top-24 -right-6 w-40 h-28 text-pastel-blue animate-float-delayed" viewBox="0 0 120 70" fill="none">
+      <path d="M25 60H95C106.046 60 115 51.0457 115 40C115 29.6634 107.159 21.1585 97.1045 20.109C93.8398 9.61992 84.0537 2 72.5 2C62.1333 2 53.2041 8.13337 49.1465 16.9532C46.3646 15.7026 43.2683 15 40 15C28.402 15 19 24.402 19 36C19 36.8548 19.0511 37.6976 19.1506 38.5257C11.1574 40.5313 5 47.7689 5 56.5C5 58.433 6.567 60 8.5 60H25Z" fill="#E3F2F8" stroke="#C5DFEA" stroke-width="2"/>
+    </svg>
+    <!-- Torre apilable dibujada derecha -->
+    <svg class="absolute top-80 right-10 w-14 h-16 opacity-70 animate-float" viewBox="0 0 60 70" fill="none">
+      <rect x="27" y="10" width="6" height="48" rx="3" fill="#DFC3A3" stroke="#B89572" stroke-width="1.5"/>
+      <rect x="10" y="48" width="40" height="10" rx="5" fill="#F4C7C3" stroke="#D59B96" stroke-width="1.5"/>
+      <rect x="14" y="38" width="32" height="10" rx="5" fill="#FCE8A6" stroke="#DFC578" stroke-width="1.5"/>
+      <rect x="18" y="28" width="24" height="10" rx="5" fill="#D5EFE5" stroke="#A6CEBF" stroke-width="1.5"/>
+      <rect x="22" y="18" width="16" height="10" rx="5" fill="#D8EBF2" stroke="#A6C8D4" stroke-width="1.5"/>
+    </svg>
+    <!-- Cubo y autito pastel inferior derecha -->
+    <svg class="hidden md:block absolute bottom-12 right-8 w-20 h-20 opacity-65" viewBox="0 0 80 80" fill="none">
+      <rect x="10" y="30" width="28" height="28" rx="5" transform="rotate(-12 10 30)" fill="#FCE8A6" stroke="#B89572" stroke-width="1.5"/>
+      <circle cx="55" cy="52" r="7" fill="#D8EBF2" stroke="#B89572" stroke-width="1.5"/>
+      <circle cx="72" cy="48" r="7" fill="#D8EBF2" stroke="#B89572" stroke-width="1.5"/>
+      <path d="M46 48C46 38 54 32 64 32C72 32 77 37 78 44L46 48Z" fill="#D5EFE5" stroke="#B89572" stroke-width="1.5"/>
+    </svg>
+  </div>
+
+  <!-- BARRA DE NAVEGACIÓN SUPERIOR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-pastel-pink shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-4">
+        
+        <!-- Logo AkiToy -->
+        <!-- Logo AkiToy -->
+         
+        <a href="#inicio" onclick="resetFilters()" class="flex items-center gap-3 group shrink-0">
+          <div class="w-12 h-12 rounded-2xl bg-pastel-yellow border-2 border-pastel-wood flex items-center justify-center shadow-xs group-hover:scale-105 transition-all duration-300">
+          <img src="img/Logo.jpg" alt="AkiToy Logo" class="w-9 h-9 object-contain rounded-xl" />
+          </div>
+          <div class="flex flex-col">
+          <span class="font-display font-bold text-xl sm:text-2xl text-pastel-text tracking-tight leading-none">AkiToy</span>
+          <span class="text-[11px] sm:text-xs font-semibold text-pastel-muted mt-0.5 tracking-wide">• Juguetes Didácticos & Montessori •</span>
+        </div>
+      </a>
+
+        <!-- Enlaces de navegación (Desktop) -->
+        <nav class="hidden lg:flex items-center gap-6 font-display font-bold text-[15px]">
+          <a href="#inicio" onclick="filterProducts('all', this)" class="nav-link text-pastel-salmonDark border-b-2 border-pastel-salmon pb-1 transition-colors">Inicio</a>
+          <a href="#catalogo" onclick="filterProducts('montessori', this)" class="nav-link text-pastel-text hover:text-pastel-salmonDark pb-1 transition-colors">Juguetes Montessori</a>
+          <a href="#catalogo" onclick="filterProducts('didacticos', this)" class="nav-link text-pastel-text hover:text-pastel-salmonDark pb-1 transition-colors">Juegos Didácticos</a>
+          <a href="#catalogo" onclick="focusAgeFilter(this)" class="nav-link text-pastel-text hover:text-pastel-salmonDark pb-1 transition-colors">Por Edades</a>
+          <a href="#filosofia" class="nav-link text-pastel-text hover:text-pastel-salmonDark pb-1 transition-colors">Sobre Nosotros</a>
+          <a href="#contacto" class="nav-link text-pastel-text hover:text-pastel-salmonDark pb-1 transition-colors">Contacto</a>
+        </nav>
+
+        <!-- Iconos de Acción: Buscador, Favoritos, Carrito -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Buscador desplegable -->
+          <div class="relative flex items-center">
+            <input 
+              type="text" 
+              id="searchInput" 
+              placeholder="Buscar juguete..." 
+              oninput="handleSearch(this.value)"
+              class="w-0 opacity-0 focus:w-44 sm:focus:w-56 focus:opacity-100 focus:px-3.5 py-2 text-sm bg-pastel-bg border border-pastel-salmon/50 rounded-full outline-none transition-all duration-300 text-pastel-text placeholder-pastel-muted"
+            >
+            <button 
+              onclick="toggleSearch()" 
+              aria-label="Buscar"
+              class="p-2.5 rounded-full hover:bg-pastel-pink/60 text-pastel-text transition-colors"
+            >
+              <i class="fa-solid fa-magnifying-glass text-lg"></i>
+            </button>
+          </div>
+
+          <!-- Favoritos -->
+          <button 
+            onclick="openWishlistModal()" 
+            aria-label="Lista de deseos"
+            class="relative p-2.5 rounded-full hover:bg-pastel-pink/60 text-pastel-text transition-colors"
+          >
+            <i class="fa-regular fa-heart text-lg"></i>
+            <span id="wishlistBadge" class="hidden absolute -top-0.5 -right-0.5 w-5 h-5 rounded-full bg-pastel-salmon text-white text-[11px] font-bold flex items-center justify-center shadow-xs">0</span>
+          </button>
+
+          <!-- Carrito -->
+          <button 
+            onclick="toggleCartDrawer()" 
+            aria-label="Carrito de compras"
+            class="relative p-2.5 rounded-full hover:bg-pastel-pink/60 text-pastel-text transition-colors"
+          >
+            <i class="fa-solid fa-cart-shopping text-lg"></i>
+            <span id="cartBadge" class="absolute -top-0.5 -right-0.5 w-5 h-5 rounded-full bg-pastel-salmon text-white text-[11px] font-bold flex items-center justify-center shadow-xs">0</span>
+          </button>
+
+          <!-- Botón menú móvil -->
+          <button 
+            onclick="toggleMobileMenu()" 
+            aria-label="Menú"
+            class="lg:hidden p-2.5 rounded-xl hover:bg-pastel-pink/60 text-pastel-text"
+          >
+            <i class="fa-solid fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menú Móvil -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-pastel-pink px-6 py-4 space-y-3 font-display font-bold">
+      <a href="#inicio" onclick="filterProducts('all'); toggleMobileMenu()" class="block py-2 text-pastel-salmonDark">Inicio</a>
+      <a href="#catalogo" onclick="filterProducts('montessori'); toggleMobileMenu()" class="block py-2 text-pastel-text hover:text-pastel-salmonDark">Juguetes Montessori</a>
+      <a href="#catalogo" onclick="filterProducts('didacticos'); toggleMobileMenu()" class="block py-2 text-pastel-text hover:text-pastel-salmonDark">Juegos Didácticos</a>
+      <a href="#catalogo" onclick="focusAgeFilter(); toggleMobileMenu()" class="block py-2 text-pastel-text hover:text-pastel-salmonDark">Por Edades</a>
+      <a href="#filosofia" onclick="toggleMobileMenu()" class="block py-2 text-pastel-text hover:text-pastel-salmonDark">Sobre Nosotros</a>
+      <a href="#contacto" onclick="toggleMobileMenu()" class="block py-2 text-pastel-text hover:text-pastel-salmonDark">Contacto</a>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="relative z-10 flex-grow">
+
+    <!-- HERO BANNER ("Aprender Jugando") -->
+    <section id="inicio" class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-6">
+      <div class="relative rounded-[2rem] overflow-hidden shadow-md bg-gradient-to-r from-[#EFE6DF] via-[#E4EEF2] to-[#D8EBF2] border border-white">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center min-h-[340px] sm:min-h-[380px]">
+          
+          <!-- Ilustración cálida estilo escena Montessori (Izquierda) -->
+          <div class="lg:col-span-6 relative h-64 sm:h-80 lg:h-full flex items-end justify-center p-6 overflow-hidden bg-gradient-to-b from-[#F5ECE4] to-[#E6D7C8]">
+            <!-- Ventana luminosa suave de fondo -->
+            <div class="absolute top-6 left-10 w-32 h-44 bg-white/60 rounded-t-full blur-[1px]"></div>
+            <div class="absolute top-6 right-16 w-28 h-40 bg-white/40 rounded-2xl"></div>
+            
+            <!-- Escena ilustrada de juguetes Montessori de madera sobre alfombra cálida -->
+            <svg class="w-full max-w-md h-auto relative z-10 drop-shadow-sm" viewBox="0 0 460 270" fill="none">
+              <!-- Suelo de madera claro -->
+              <rect x="0" y="215" width="460" height="55" fill="#DFC8B0"/>
+              <line x1="0" y1="215" x2="460" y2="215" stroke="#CBB094" stroke-width="2"/>
+              
+              <!-- Base apilador horizontal de colores -->
+              <rect x="35" y="198" width="185" height="14" rx="7" fill="#D9B793" stroke="#B6926D" stroke-width="1.5"/>
+              <!-- Varillas de madera -->
+              <rect x="58" y="145" width="7" height="53" rx="3.5" fill="#D9B793"/>
+              <rect x="92" y="135" width="7" height="63" rx="3.5" fill="#D9B793"/>
+              <rect x="126" y="125" width="7" height="73" rx="3.5" fill="#D9B793"/>
+              <rect x="160" y="115" width="7" height="83" rx="3.5" fill="#D9B793"/>
+              <rect x="194" y="108" width="7" height="90" rx="3.5" fill="#D9B793"/>
+
+              <!-- Discos apilados pastel -->
+              <!-- Columna 2 (Menta) -->
+              <rect x="81" y="185" width="29" height="12" rx="6" fill="#B8DFD0" stroke="#92BFA8" stroke-width="1.2"/>
+              <rect x="83" y="172" width="25" height="12" rx="6" fill="#C7E8DB" stroke="#92BFA8" stroke-width="1.2"/>
+              <!-- Columna 3 (Celeste) -->
+              <rect x="114" y="185" width="31" height="12" rx="6" fill="#B6D6E4" stroke="#8FB4C4" stroke-width="1.2"/>
+              <rect x="116" y="172" width="27" height="12" rx="6" fill="#C6E2EE" stroke="#8FB4C4" stroke-width="1.2"/>
+              <rect x="118" y="159" width="23" height="12" rx="6" fill="#D6ECF5" stroke="#8FB4C4" stroke-width="1.2"/>
+              <!-- Columna 4 (Lavanda) -->
+              <rect x="148" y="185" width="31" height="12" rx="6" fill="#C9C0E0" stroke="#A399BD" stroke-width="1.2"/>
+              <rect x="150" y="172" width="27" height="12" rx="6" fill="#D6CEF0" stroke="#A399BD" stroke-width="1.2"/>
+              <rect x="152" y="159" width="23" height="12" rx="6" fill="#E3DDF7" stroke="#A399BD" stroke-width="1.2"/>
+              <rect x="154" y="146" width="19" height="12" rx="6" fill="#EDE9FA" stroke="#A399BD" stroke-width="1.2"/>
+              <!-- Columna 5 (Salmón / Durazno) -->
+              <rect x="182" y="185" width="31" height="12" rx="6" fill="#E8AFA4" stroke="#C5897D" stroke-width="1.2"/>
+              <rect x="184" y="172" width="27" height="12" rx="6" fill="#F0BFB5" stroke="#C5897D" stroke-width="1.2"/>
+              <rect x="186" y="159" width="23" height="12" rx="6" fill="#F6CFC7" stroke="#C5897D" stroke-width="1.2"/>
+              <rect x="188" y="146" width="19" height="12" rx="6" fill="#FADED8" stroke="#C5897D" stroke-width="1.2"/>
+              <rect x="190" y="133" width="15" height="12" rx="6" fill="#FCEAE6" stroke="#C5897D" stroke-width="1.2"/>
+
+              <!-- Gran Arcoíris Waldorf Pastel a la derecha -->
+              <g transform="translate(245, 92)">
+                <path d="M10 120C10 59.2487 59.2487 10 120 10C180.751 10 230 59.2487 230 120" stroke="#E8AFA4" stroke-width="14" stroke-linecap="round"/>
+                <path d="M24 120C24 66.9807 66.9807 24 120 24C173.019 24 216 66.9807 216 120" stroke="#F4CFA4" stroke-width="14" stroke-linecap="round"/>
+                <path d="M38 120C38 74.7127 74.7127 38 120 38C165.287 38 202 74.7127 202 120" stroke="#F5E5A4" stroke-width="14" stroke-linecap="round"/>
+                <path d="M52 120C52 82.4447 82.4447 52 120 52C157.555 52 188 82.4447 188 120" stroke="#BBE0D0" stroke-width="14" stroke-linecap="round"/>
+                <path d="M66 120C66 90.1767 90.1767 66 120 66C149.823 66 174 90.1767 174 120" stroke="#B6D6E4" stroke-width="14" stroke-linecap="round"/>
+                <path d="M80 120C80 97.9086 97.9086 80 120 80C142.091 80 160 97.9086 160 120" stroke="#CDC4E4" stroke-width="14" stroke-linecap="round"/>
+                <path d="M95 120C95 106.193 106.193 95 120 95C133.807 95 145 106.193 145 120" fill="#DFC3A3"/>
+              </g>
+
+              <!-- Piezas sueltas delante -->
+              <rect x="145" y="222" width="28" height="14" rx="7" fill="#BBE0D0" stroke="#92BFA8" stroke-width="1.2"/>
+              <rect x="195" y="226" width="32" height="14" rx="7" fill="#CDC4E4" stroke="#A399BD" stroke-width="1.2"/>
+              <circle cx="255" cy="232" r="9" fill="#F5E5A4" stroke="#D1BE75" stroke-width="1.2"/>
+            </svg>
+          </div>
+
+          <!-- Texto y CTA del Banner (Derecha) -->
+          <div class="lg:col-span-6 px-8 py-10 sm:px-12 flex flex-col items-center lg:items-start text-center lg:text-left">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-white/80 text-pastel-salmonDark font-display font-bold text-xs uppercase tracking-wider mb-3 shadow-2xs">
+              ✨ Método Montessori & Waldorf
+            </span>
+            <h1 class="font-display font-extrabold text-4xl sm:text-5xl text-pastel-text tracking-tight leading-tight">
+              Aprender Jugando
+            </h1>
+            <p class="mt-4 text-base sm:text-lg text-pastel-text/85 max-w-md leading-relaxed">
+              Juguetes naturales y educativos inspirados en el método <strong class="font-extrabold text-pastel-text">Montessori</strong> para el desarrollo libre.
+            </p>
+            <div class="mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+              <a 
+                href="#catalogo" 
+                class="px-8 py-3.5 rounded-full bg-pastel-salmon hover:bg-pastel-salmonDark text-white font-display font-bold text-base shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all"
+              >
+                Explorar Catálogo
+              </a>
+              <a 
+                href="#filosofia" 
+                class="px-6 py-3.5 rounded-full bg-white/85 hover:bg-white text-pastel-text font-display font-bold text-sm border border-pastel-wood/40 transition-all"
+              >
+                Conocer más
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN DE CATÁLOGO Y FILTROS ("Nuestros Favoritos") -->
+    <section id="catalogo" class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+      
+      <!-- Título de sección -->
+      <div class="text-center mb-7">
+        <h2 id="catalogTitle" class="font-display font-extrabold text-3xl sm:text-4xl text-pastel-text">
+          Nuestros Favoritos
+        </h2>
+        <p class="text-pastel-muted mt-1.5 text-sm sm:text-base">
+          Materiales nobles, pinturas no tóxicas al agua y diseño pensado para manitos curiosas
+        </p>
+      </div>
+
+      <!-- Barra de Filtros Interactivos (Categorías y Edades) -->
+      <div id="filterBar" class="flex flex-wrap items-center justify-center gap-2.5 mb-9">
+        <button onclick="setFilter('all')" data-filter="all" class="filter-btn active px-5 py-2 rounded-full font-display font-bold text-sm bg-pastel-salmon text-white shadow-xs transition-all">
+          Todos
+        </button>
+        <button onclick="setFilter('montessori')" data-filter="montessori" class="filter-btn px-5 py-2 rounded-full font-display font-bold text-sm bg-white text-pastel-text hover:bg-pastel-pink/60 border border-pastel-pink transition-all">
+          Juguetes Montessori
+        </button>
+        <button onclick="setFilter('didacticos')" data-filter="didacticos" class="filter-btn px-5 py-2 rounded-full font-display font-bold text-sm bg-white text-pastel-text hover:bg-pastel-pink/60 border border-pastel-pink transition-all">
+          Juegos Didácticos
+        </button>
+        <span class="hidden sm:inline-block h-5 w-px bg-pastel-salmon/40 mx-1"></span>
+        <button onclick="setFilter('0-2')" data-filter="0-2" class="filter-btn px-4 py-2 rounded-full font-display font-bold text-sm bg-pastel-blueSoft text-pastel-text hover:bg-pastel-blue transition-all">
+          👶 0-2 años
+        </button>
+        <button onclick="setFilter('2-4')" data-filter="2-4" class="filter-btn px-4 py-2 rounded-full font-display font-bold text-sm bg-pastel-yellow text-pastel-text hover:bg-amber-100 transition-all">
+          🧸 2-4 años
+        </button>
+        <button onclick="setFilter('4+')" data-filter="4+" class="filter-btn px-4 py-2 rounded-full font-display font-bold text-sm bg-pastel-mint text-pastel-text hover:bg-emerald-100 transition-all">
+          🎨 4+ años
+        </button>
+      </div>
+
+      <!-- Mensaje cuando no hay resultados de búsqueda -->
+      <div id="emptyState" class="hidden text-center py-14 bg-white rounded-3xl soft-card max-w-lg mx-auto px-6">
+        <div class="text-5xl mb-3">🧸</div>
+        <h3 class="font-display font-bold text-xl text-pastel-text">No encontramos ese juguete</h3>
+        <p class="text-pastel-muted text-sm mt-1">Intenta con otra palabra clave o explora todo nuestro catálogo.</p>
+        <button onclick="resetFilters()" class="mt-5 px-6 py-2.5 rounded-full bg-pastel-salmon text-white font-display font-bold text-sm hover:bg-pastel-salmonDark transition-colors">
+          Ver todos los juguetes
+        </button>
+      </div>
+
+      <!-- Cuadrícula de Productos -->
+      <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Las tarjetas se renderizan dinámicamente con JavaScript -->
+      </div>
+
+    </section>
+
+    <!-- SECCIÓN PILARES MONTESSORI ("Sobre Nosotros") -->
+    <section id="filosofia" class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+      <div class="bg-white/90 rounded-[2rem] p-8 sm:p-12 soft-card border border-pastel-pink">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="px-3.5 py-1 rounded-full bg-pastel-mint text-pastel-text font-display font-bold text-xs uppercase tracking-wider">
+            Nuestra Filosofía
+          </span>
+          <h2 class="font-display font-extrabold text-3xl text-pastel-text mt-3">
+            ¿Por qué elegir juguetes Montessori?
+          </h2>
+          <p class="text-pastel-muted mt-2 text-sm sm:text-base">
+            En <strong class="text-pastel-text">AkiToy</strong> seleccionamos piezas que respetan el ritmo natural de cada niño, fomentando su curiosidad sin sobreestimulación.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Pilar 1 -->
+          <div class="rounded-3xl bg-pastel-pink/50 p-6 text-center flex flex-col items-center">
+            <div class="w-16 h-16 rounded-2xl bg-white flex items-center justify-center text-3xl shadow-xs mb-4">
+              🌱
+            </div>
+            <h3 class="font-display font-bold text-xl text-pastel-text">Madera Sustentable</h3>
+            <p class="text-sm text-pastel-muted mt-2 leading-relaxed">
+              Elaborados en madera natural reforestada con bordes suavemente lijados y tintes al agua 100% seguros y no tóxicos.
+            </p>
+          </div>
+
+          <!-- Pilar 2 -->
+          <div class="rounded-3xl bg-pastel-blueSoft p-6 text-center flex flex-col items-center">
+            <div class="w-16 h-16 rounded-2xl bg-white flex items-center justify-center text-3xl shadow-xs mb-4">
+              👐
+            </div>
+            <h3 class="font-display font-bold text-xl text-pastel-text">Desarrollo Sensorial</h3>
+            <p class="text-sm text-pastel-muted mt-2 leading-relaxed">
+              Las texturas, pesos reales y colores pastel armónicos estimulan los sentidos y la motricidad fina de forma equilibrada.
+            </p>
+          </div>
+
+          <!-- Pilar 3 -->
+          <div class="rounded-3xl bg-pastel-yellow/70 p-6 text-center flex flex-col items-center">
+            <div class="w-16 h-16 rounded-2xl bg-white flex items-center justify-center text-3xl shadow-xs mb-4">
+              ✨
+            </div>
+            <h3 class="font-display font-bold text-xl text-pastel-text">Juego Libre y Autónomo</h3>
+            <p class="text-sm text-pastel-muted mt-2 leading-relaxed">
+              Juguetes sin luces ni ruidos artificiales donde el verdadero protagonista es la imaginación y creatividad de tu peque.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN DE CONTACTO Y BOLETÍN -->
+    <section id="contacto" class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+      <div class="rounded-[2rem] bg-gradient-to-br from-pastel-blueSoft via-white to-pastel-pink p-8 sm:p-10 soft-card border border-white">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-pastel-yellow text-pastel-text font-display font-bold text-xs">
+              💌 Estamos para ayudarte
+            </span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-pastel-text mt-3">
+              ¿Buscas el regalo ideal por edad?
+            </h2>
+            <p class="text-pastel-muted text-sm sm:text-base mt-2 leading-relaxed">
+              Escríbenos y te asesoramos personalmente según la etapa de desarrollo de tu bebé o niño. ¡Hacemos envíos a todo el país con envoltorio de regalo sin cargo!
+            </p>
+            <div class="mt-5 space-y-2 text-sm font-semibold text-pastel-text">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-full bg-pastel-mint flex items-center justify-center"><i class="fa-solid fa-truck-fast text-xs"></i></span>
+                <span>Envíos seguros a todo el país</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-full bg-pastel-yellow flex items-center justify-center"><i class="fa-solid fa-gift text-xs"></i></span>
+                <span>Tarjeta personalizada incluida en cada pedido</span>
+              </div>
+            </div>
+          </div>
+
+          <form onsubmit="handleContactSubmit(event)" class="bg-white/90 p-6 rounded-3xl shadow-xs space-y-3.5 border border-pastel-pink">
+            <div>
+              <label class="block text-xs font-bold text-pastel-text mb-1">Tu Nombre</label>
+              <input type="text" required placeholder="Ej. Camila Gómez" class="w-full px-4 py-2.5 rounded-xl bg-pastel-bg border border-pastel-pink focus:border-pastel-salmon outline-none text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-pastel-text mb-1">Correo Electrónico</label>
+              <input type="email" required placeholder="camila@ejemplo.com" class="w-full px-4 py-2.5 rounded-xl bg-pastel-bg border border-pastel-pink focus:border-pastel-salmon outline-none text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-pastel-text mb-1">Consulta o edad del peque</label>
+              <textarea rows="2" required placeholder="Hola, busco un juguete para un bebé de 1 año..." class="w-full px-4 py-2.5 rounded-xl bg-pastel-bg border border-pastel-pink focus:border-pastel-salmon outline-none text-sm resize-none"></textarea>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-full bg-pastel-salmon hover:bg-pastel-salmonDark text-white font-display font-bold text-sm shadow-xs transition-colors">
+              Enviar Consulta
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 bg-white border-t border-pastel-pink mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-pastel-yellow border border-pastel-wood flex items-center justify-center text-lg">
+            🧸
+          </div>
+          <div>
+            <p class="font-display font-bold text-lg text-pastel-text">AkiToy</p>
+            <p class="text-xs text-pastel-muted">Juguetes Didácticos & Montessori · Aprender Jugando</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap justify-center gap-5 text-sm font-semibold text-pastel-muted">
+          <a href="#inicio" class="hover:text-pastel-salmonDark">Inicio</a>
+          <a href="#catalogo" class="hover:text-pastel-salmonDark">Catálogo</a>
+          <a href="#filosofia" class="hover:text-pastel-salmonDark">Filosofía</a>
+          <a href="#contacto" class="hover:text-pastel-salmonDark">Contacto</a>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="#contacto" aria-label="Instagram" class="w-9 h-9 rounded-full bg-pastel-pink hover:bg-pastel-salmon hover:text-white flex items-center justify-center text-pastel-text transition-colors">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a href="#contacto" aria-label="Facebook" class="w-9 h-9 rounded-full bg-pastel-blueSoft hover:bg-pastel-salmon hover:text-white flex items-center justify-center text-pastel-text transition-colors">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+          <a href="#contacto" aria-label="WhatsApp" class="w-9 h-9 rounded-full bg-pastel-mint hover:bg-pastel-salmon hover:text-white flex items-center justify-center text-pastel-text transition-colors">
+            <i class="fa-brands fa-whatsapp"></i>
+          </a>
+        </div>
+      </div>
+      <div class="mt-8 pt-6 border-t border-pastel-bg text-center text-xs text-pastel-muted">
+        © 2026 AkiToy · Todos los derechos reservados · Hecho con amor para infancias felices.
+      </div>
+    </div>
+  </footer>
+
+  <!-- DRAWER LATERAL DEL CARRITO DE COMPRAS -->
+  <div id="cartOverlay" onclick="toggleCartDrawer()" class="hidden fixed inset-0 bg-pastel-text/30 backdrop-blur-xs z-50 transition-opacity"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Cabecera Carrito -->
+    <div class="px-6 py-5 border-b border-pastel-pink flex items-center justify-between bg-pastel-bg/60">
+      <div class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-full bg-pastel-salmon text-white flex items-center justify-center">
+          <i class="fa-solid fa-cart-shopping text-sm"></i>
+        </span>
+        <h3 class="font-display font-bold text-xl text-pastel-text">Tu Carrito</h3>
+      </div>
+      <button onclick="toggleCartDrawer()" class="w-9 h-9 rounded-full hover:bg-pastel-pink flex items-center justify-center text-pastel-text transition-colors">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+    </div>
+
+    <!-- Lista de items en el carrito -->
+    <div id="cartItemsContainer" class="flex-grow overflow-y-auto p-6 space-y-4">
+      <!-- Se llena dinámicamente -->
+    </div>
+
+    <!-- Footer Carrito -->
+    <div id="cartFooter" class="p-6 border-t border-pastel-pink bg-pastel-bg/50 space-y-4">
+      <div class="flex items-center justify-between text-sm text-pastel-muted">
+        <span>Envío a todo el país</span>
+        <span class="font-bold text-emerald-700 bg-pastel-mint px-2.5 py-0.5 rounded-full text-xs">¡Gratis hoy!</span>
+      </div>
+      <div class="flex items-center justify-between font-display font-extrabold text-xl text-pastel-text">
+        <span>Total</span>
+        <span id="cartTotal">$0</span>
+      </div>
+      <button onclick="checkout()" class="w-full py-3.5 rounded-full bg-pastel-salmon hover:bg-pastel-salmonDark text-white font-display font-bold text-base shadow-md transition-all">
+        Finalizar Compra
+      </button>
+    </div>
+  </aside>
+
+  <!-- MODAL DE VISTA RÁPIDA DE PRODUCTO (Detalles Pedagógicos) -->
+  <div id="productModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-pastel-text/40 backdrop-blur-xs">
+    <div class="bg-white rounded-[2rem] max-w-2xl w-full overflow-hidden shadow-2xl border border-pastel-pink animate-[fadeIn_0.2s_ease-out]">
+      <div id="productModalContent">
+        <!-- Contenido dinámico -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE LISTA DE DESEOS (FAVORITOS) -->
+  <div id="wishlistModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-pastel-text/40 backdrop-blur-xs">
+    <div class="bg-white rounded-[2rem] max-w-lg w-full p-6 shadow-2xl border border-pastel-pink">
+      <div class="flex items-center justify-between pb-4 border-b border-pastel-pink">
+        <h3 class="font-display font-bold text-xl text-pastel-text flex items-center gap-2">
+          <i class="fa-solid fa-heart text-pastel-salmon"></i> Tus Favoritos
+        </h3>
+        <button onclick="closeWishlistModal()" class="w-8 h-8 rounded-full hover:bg-pastel-pink flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="wishlistItemsContainer" class="py-4 max-h-80 overflow-y-auto space-y-3">
+        <!-- Lista dinámica -->
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST DE NOTIFICACIÓN AMIGABLE (Reemplaza alert()) -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+    <div class="bg-pastel-text text-white px-6 py-3 rounded-full shadow-lg flex items-center gap-3 font-display font-bold text-sm">
+      <span id="toastIcon" class="text-pastel-salmon">✨</span>
+      <span id="toastMessage">Producto añadido al carrito</span>
+    </div>
+  </div>
+
+  <!-- LÓGICA DE LA TIENDA E ILUSTRACIONES SVG -->
+  <script>
+    // Catálogo de productos con ilustraciones SVG personalizadas de alta calidad estética en tonos pastel
+    const products = [
+      {
+        id: 1,
+        name: "Laberinto Magnético de Madera",
+        price: 19500,
+        rating: 5,
+        category: "Juegos Didácticos",
+        age: "2-4",
+        ageLabel: "1 a 5 años",
+        bgColor: "bg-[#FBECEC]",
+        benefit: "Desarrolla la motricidad fina, la coordinación ojo-mano y la concentración.",
+        material: "Madera maciza de tilo con tintes vegetales no tóxicos.",
+        svg: `<img src="img/LaberintoMagnetico.jpg" alt="Laberinto Magnético de Madera" class="w-35 h-30 mx-auto object-cover rounded-2xl shadow-xs">`
+      },
+      {
+        id: 2,
+        name: "Rompecabezas Anatomia Femenino",
+        price: 34900,
+        rating: 5,
+        category: "Juegos Didácticos",
+        age: "4+ años",
+        ageLabel: "6 + años",
+        bgColor: "bg-[#E7F2F7]",
+        benefit: "Es una excelente alternativa para convertir el tiempo de juego en una experiencia de aprendizaje.",
+        material: "Cartón prensado de alta densidad con acabado laminado resistente y stickers adhesivos no tóxicos.",
+        svg: `<img src="img/RompecabezasAnatomiaFemenino.jpeg" alt="Rompecabezas Anatomia Femenino" class=" w-48 h-35 mx-auto object-cover rounded-2xl shadow-xs">`
+      },
+      {
+        id: 3,
+        name: "Rompecabezas Anatomia Masculino",
+        price: 34900,
+        rating: 5,
+        category: "Juegos Didácticos",
+        age: "2-4",
+        ageLabel: "6 + años",
+        bgColor: "bg-[#FAF2DE]",
+        benefit: "Es una excelente alternativa para convertir el tiempo de juego en una experiencia de aprendizaje.",
+        material: "Cartón prensado de alta densidad con acabado laminado resistente y stickers adhesivos no tóxicos.",
+        svg:`<img src="img/RompecabezasAnatomiaMasculino.jpeg" alt="Rompecabezas Anatomia Masculino" class=" w-48 h-35 mx-auto object-cover rounded-2xl shadow-xs">`
+      },
+      {
+        id: 4,
+        name: "Teléfono Didáctico ",
+        price: 29900,
+        rating: 5,
+        category: "Juegos Didácticos",
+        age: "2-8",
+        ageLabel: "3 + años",
+        bgColor: "bg-[#E4F2EC]",
+        benefit: "Estimula la coordinación ojo-mano, la percepción auditiva y visual mediante luces LED suaves y sonidos interactivos, fomentando el juego simbólico y el aprendizaje temprano de números y melodías.",
+        material: "Plástico ABS resistente y no tóxico con bordes redondeados seguros para niños, luces LED multicolores en el marco, batería recargable por cable USB y cordón colgante incluido",
+        svg: `<img src="img/TelefonoDidactico.jpg" alt="Teléfono Didáctico" class=" w-52 h-40 mx-auto object-cover rounded-2xl shadow-xs">`
+      },
+      {
+        id: 5,
+        name: "Xilófono Reloj Caracol 3 en 1",
+        price: 39000,
+        rating: 5,
+        category: "Juegos Didácticos",
+        age: "4+",
+        ageLabel: "3 + años",
+        bgColor: "bg-[#F1ECFA]",
+        benefit: "Juguete didáctico 3 en 1 que estimula la percepción musical y el ritmo con su xilófono de 8 notas, enseña las horas, números y figuras geométricas en su reloj de manecillas móviles, y desarrolla la motricidad fina y la relación causa-efecto mediante sus engranajes giratorios.",
+        material: "Madera natural lijada de alta resistencia con pintura no tóxica a base de agua en colores vivos y bordes redondeados seguros. Medidas: 37 cm de alto x 13 cm de ancho superior x 11 cm de ancho inferior; incluye 2 baquetas de madera de 15 cm.",
+        svg: `<img src="img/Xilofono.jpg" alt="Xilófono Reloj Caracol 3 en 1" class"=" w-48 h-35 mx-auto object-cover rounded-2xl shadow-xs">`
+      },
+      {
+        id: 6,
+        name: " Libro Rompecabezas ",
+        price: 23000,
+        rating: 5,
+        category: "Juegos Didácticos",
+        age: "2-8",
+        ageLabel: "2+ años",
+        bgColor: "bg-[#FBECEC]",
+        benefit: "Libro rompecabezas en español que facilita el aprendizaje temprano de las letras del abecedario, el vocabulario y la asociación palabra-imagen, mientras desarrolla la motricidad fina, la concentración y la coordinación ojo-mano al encajar cada pieza.",
+        material: "Madera natural 100% resistente con acabados suaves, bordes redondeados y pintura no tóxica a base de agua; formato tipo libro encuadernado con 3 hojas(6 páginas) de rompecabezas encajables ilustrados a todo color.",
+        svg: `<img src="img/LibroRompecabezas.png" alt="Libro Rompecabezas"=" w-48 h-35 mx-auto object-cover rounded-2xl shadow-xs">`
+      },
+      {
+        id: 7,
+        name: "Xilófonos Infantiles de Madera",
+        price: 29000,
+        rating: 5,
+        category: "Juegos Didácticos",
+        age: "2-8",
+        ageLabel: "3+ años",
+        bgColor: "bg-[#E7F2F7]",
+        benefit: "Estimula la percepción auditiva y el sentido del ritmo mediante sus 8 notas musicales, mientras desarrolla la motricidad fina, la coordinación ojo-mano y el reconocimiento de colores y animales a través de su llamativo diseño de madera.",
+        material: "Estructura de madera natural de alta resistencia con placas de metal de colores vibrantes y pintura no tóxica, acompañada de bordes redondeados seguros.",
+        svg: `<img src="img/Xilofonos.jpg" alt="Xilófonos Infantiles de Madera"=" w-48 h-35 mx-auto object-cover rounded-2xl shadow-xs">`
+      },
+      {
+        id: 8,
+        name: "Set de Pandereta y Cascabeles de Mano Infantil",
+        price: 34900,
+        rating: 5,
+        category: "didacticos",
+        age: "2+",
+        ageLabel: "2 a 8 años",
+        bgColor: "bg-[#FAF2DE]",
+        benefit: "Un set musical 2 en 1 que introduce a los niños en el ritmo, la percusión y la expresión artística, estimula la percepción auditiva con sonidos de cascabel y pandereta, fomenta la coordinación ojo-mano y desarrolla la motricidad fina mediante el agarre de las maracas y el golpeo del tambor.",
+        material: "Pandereta de madera natural ligera con parche de tela de alta resistencia e ilustraciones infantiles, equipada con cascabeles metálicos en el borde. El set incluye dos sonajeros (cascabeles de mano) de madera con colores a base de agua no tóxicos y agarres ergonómicos ideales para manos pequeñas.",
+        svg: `<img src="img/SetPanderetaCascabeles.jpg" alt="Set de Pandereta y Cascabeles de Mano Infantil"=" w-48 h-35 mx-auto object-cover rounded-2xl shadow-xs">`
+      }
+    ];
+
+    // Estado de la aplicación
+    let cart = [];
+    let wishlist = [];
+    let currentFilter = 'all';
+    let searchQuery = '';
+
+    // Formateador de moneda estilo $24.990
+    function formatPrice(num) {
+      return '$' + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+
+    // Renderizar catálogo de productos
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      const emptyState = document.getElementById('emptyState');
+
+      const filtered = products.filter(p => {
+        const matchesFilter =
+          currentFilter === 'all' ||
+          p.category === currentFilter ||
+          p.age === currentFilter;
+
+        const matchesSearch =
+          p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          p.benefit.toLowerCase().includes(searchQuery.toLowerCase());
+
+        return matchesFilter && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(product => {
+        const isFav = wishlist.includes(product.id);
+        return `
+          <article class="bg-white rounded-[1.75rem] p-4 soft-card border border-white flex flex-col justify-between group">
+            <div>
+              <!-- Contenedor Imagen / Ilustración Pastel -->
+              <div class="relative rounded-2xl ${product.bgColor} p-4 pt-6 pb-4 flex items-center justify-center overflow-hidden cursor-pointer" onclick="openProductModal(${product.id})">
+                <!-- Botón Favorito -->
+                <button 
+                  onclick="event.stopPropagation(); toggleWishlist(${product.id})" 
+                  aria-label="Guardar en favoritos"
+                  class="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-white/85 hover:bg-white flex items-center justify-center shadow-2xs transition-transform active:scale-90"
+                >
+                  <i class="${isFav ? 'fa-solid text-pastel-salmon' : 'fa-regular text-pastel-muted'} fa-heart text-sm"></i>
+                </button>
+
+                <!-- Etiqueta Edad -->
+                <span class="absolute top-3 left-3 z-10 px-2.5 py-0.5 rounded-full bg-white/85 text-[11px] font-bold text-pastel-text">
+                  ${product.ageLabel}
+                </span>
+                
+
+                <!-- Ilustración SVG con zoom suave al pasar el cursor -->
+                <div class="transform group-hover:scale-105 transition-transform duration-300">
+                  ${product.svg}
+                </div>
+              </div>
+
+              <!-- Estrellas de valoración -->
+              <div class="flex items-center justify-center gap-1 mt-4 text-[#F3C65F] text-xs">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+
+              <!-- Nombre y Precio -->
+              <div class="text-center mt-1.5 px-1">
+                <h3 onclick="openProductModal(${product.id})" class="font-display font-bold text-[17px] text-pastel-text leading-snug cursor-pointer hover:text-pastel-salmonDark transition-colors">
+                  ${product.name}
+                </h3>
+                <p class="font-display font-extrabold text-xl text-pastel-text mt-1">
+                  ${formatPrice(product.price)}
+                </p>
+              </div>
+            </div>
+
+            <!-- Botón Añadir al carrito y etiqueta de envío -->
+            <div class="mt-4 flex flex-col items-center gap-2">
+              <button 
+                onclick="addToCart(${product.id})" 
+                class="w-full max-w-[190px] py-2.5 px-4 rounded-full bg-pastel-salmon hover:bg-pastel-salmonDark active:scale-95 text-white font-display font-bold text-sm shadow-xs transition-all cursor-pointer"
+              >
+                Añadir al carrito
+              </button>
+              <span class="inline-block px-3 py-0.5 rounded-full bg-[#F3F4F6] text-[11px] font-bold text-pastel-text/80">
+                Envío a todo el país
+              </span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Cambiar filtro activo
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === filter) {
+          btn.classList.add('bg-pastel-salmon', 'text-white', 'shadow-xs');
+          btn.classList.remove('bg-white', 'bg-pastel-blueSoft', 'bg-pastel-yellow', 'bg-pastel-mint', 'text-pastel-text');
+        } else {
+          btn.classList.remove('bg-pastel-salmon', 'text-white', 'shadow-xs');
+          if (btn.dataset.filter === '0-2') btn.classList.add('bg-pastel-blueSoft', 'text-pastel-text');
+          else if (btn.dataset.filter === '2-4') btn.classList.add('bg-pastel-yellow', 'text-pastel-text');
+          else if (btn.dataset.filter === '4+') btn.classList.add('bg-pastel-mint', 'text-pastel-text');
+          else btn.classList.add('bg-white', 'text-pastel-text');
+        }
+      });
+
+      const titles = {
+        'all': 'Nuestros Favoritos',
+        'montessori': 'Juguetes Montessori',
+        'didacticos': 'Juegos Didácticos',
+        '0-2': 'Para Bebés (0 a 2 años)',
+        '2-4': 'Primera Infancia (2 a 4 años)',
+        '4+': 'Exploradores (4+ años)'
+      };
+      document.getElementById('catalogTitle').textContent = titles[filter] || 'Catálogo';
+      renderProducts();
+    }
+
+    function filterProducts(filter, linkEl) {
+      setFilter(filter);
+      if (linkEl) {
+        document.querySelectorAll('.nav-link').forEach(l => {
+          l.classList.remove('text-pastel-salmonDark', 'border-b-2', 'border-pastel-salmon');
+          l.classList.add('text-pastel-text');
+        });
+        linkEl.classList.add('text-pastel-salmonDark', 'border-b-2', 'border-pastel-salmon');
+        linkEl.classList.remove('text-pastel-text');
+      }
+    }
+
+    function focusAgeFilter(linkEl) {
+      setFilter('0-2');
+      if (linkEl) {
+        document.querySelectorAll('.nav-link').forEach(l => {
+          l.classList.remove('text-pastel-salmonDark', 'border-b-2', 'border-pastel-salmon');
+          l.classList.add('text-pastel-text');
+        });
+        linkEl.classList.add('text-pastel-salmonDark', 'border-b-2', 'border-pastel-salmon');
+      }
+    }
+
+    function resetFilters() {
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      setFilter('all');
+    }
+
+    // Búsqueda en tiempo real
+    function toggleSearch() {
+      const input = document.getElementById('searchInput');
+      input.focus();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val;
+      renderProducts();
+    }
+
+    // Gestión del Carrito
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+
+      updateCartUI();
+      showToast(`"${product.name}" añadido al carrito`, '🧸');
+    }
+
+    function updateQty(productId, delta) {
+      const index = cart.findIndex(item => item.id === productId);
+      if (index === -1) return;
+
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById('cartBadge');
+      const container = document.getElementById('cartItemsContainer');
+      const footer = document.getElementById('cartFooter');
+      const totalEl = document.getElementById('cartTotal');
+
+      const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+      const totalPrice = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+
+      badge.textContent = totalItems;
+      totalEl.textContent = formatPrice(totalPrice);
+
+      if (cart.length === 0) {
+        footer.classList.add('hidden');
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <div class="w-20 h-20 rounded-full bg-pastel-pink/60 flex items-center justify-center text-4xl mb-4">🧺</div>
+            <h4 class="font-display font-bold text-lg text-pastel-text">Tu carrito está vacío</h4>
+            <p class="text-sm text-pastel-muted mt-1 max-w-xs">Explora nuestros juguetes de madera y elige el compañero ideal para aprender jugando.</p>
+            <button onclick="toggleCartDrawer()" class="mt-6 px-6 py-2.5 rounded-full bg-pastel-salmon text-white font-display font-bold text-sm">
+              Descubrir Juguetes
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      footer.classList.remove('hidden');
+      container.innerHTML = cart.map(item => `
+        <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-pastel-bg/70 border border-pastel-pink">
+          <div class="w-16 h-16 rounded-xl ${item.bgColor} flex items-center justify-center shrink-0 p-1">
+            <div class="scale-50">${item.svg}</div>
+          </div>
+          <div class="flex-grow min-w-0">
+            <h4 class="font-display font-bold text-sm text-pastel-text truncate">${item.name}</h4>
+            <p class="font-bold text-sm text-pastel-salmonDark">${formatPrice(item.price)}</p>
+            <div class="flex items-center gap-2 mt-1.5">
+              <button onclick="updateQty(${item.id}, -1)" class="w-6 h-6 rounded-full bg-white border border-pastel-pink text-xs font-bold hover:bg-pastel-pink">-</button>
+              <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+              <button onclick="updateQty(${item.id}, 1)" class="w-6 h-6 rounded-full bg-white border border-pastel-pink text-xs font-bold hover:bg-pastel-pink">+</button>
+            </div>
+          </div>
+          <button onclick="updateQty(${item.id}, -${item.qty})" aria-label="Eliminar" class="text-pastel-muted hover:text-red-400 p-1.5">
+            <i class="fa-regular fa-trash-can text-sm"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function toggleCartDrawer() {
+      const drawer = document.getElementById('cartDrawer');
+      const overlay = document.getElementById('cartOverlay');
+      const isClosed = drawer.classList.contains('translate-x-full');
+
+      if (isClosed) {
+        drawer.classList.remove('translate-x-full');
+        overlay.classList.remove('hidden');
+      } else {
+        drawer.classList.add('translate-x-full');
+        overlay.classList.add('hidden');
+      }
+    }
+
+    function checkout() {
+  if (cart.length === 0) return;
+
+  // ⚠️ CAMBIA ESTE NÚMERO POR TU WHATSAPP (57 + tus 10 dígitos, sin espacios ni '+')
+  const miWhatsApp = "573026616962"; 
+
+  const nombre = prompt("¿Cuál es tu nombre completo?");
+  if (!nombre) return;
+  const direccion = prompt("¿Cuál es tu ciudad y dirección de envío?");
+  if (!direccion) return;
+
+  let mensaje = `¡Hola! 🧸 Quiero hacer este pedido:\n\n`;
+  let total = 0;
+
+  cart.forEach(item => {
+    const subtotal = item.price * item.qty;
+    total += subtotal;
+    mensaje += `• ${item.qty}x ${item.name} - $${subtotal.toLocaleString('es-CO')}\n`;
+  });
+
+  mensaje += `\n*Total a pagar:* $${total.toLocaleString('es-CO')}`;
+  mensaje += `\n\n*Datos de envío:*\n👤 Nombre: ${nombre}\n📍 Dirección: ${direccion}`;
+
+  const url = `https://wa.me/${miWhatsApp}?text=${encodeURIComponent(mensaje)}`;
+  window.open(url, '_blank');
+
+  // Vaciar el carrito después de enviar el pedido
+  cart = [];
+  updateCartUI();
+  toggleCart();
+}
+      cart = [];
+    // Gestión de Favoritos (Wishlist)
+    function toggleWishlist(productId) {
+      const idx = wishlist.indexOf(productId);
+      const product = products.find(p => p.id === productId);
+      if (idx === -1) {
+        wishlist.push(productId);
+        showToast(`Guardado en favoritos: ${product.name}`, '❤️');
+      } else {
+        wishlist.splice(idx, 1);
+        showToast(`Quitado de favoritos`, '🤍');
+      }
+      const badge = document.getElementById('wishlistBadge');
+      badge.textContent = wishlist.length;
+      badge.classList.toggle('hidden', wishlist.length === 0);
+      renderProducts();
+    }
+
+    function openWishlistModal() {
+      const modal = document.getElementById('wishlistModal');
+      const container = document.getElementById('wishlistItemsContainer');
+
+      if (wishlist.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8">
+            <p class="text-3xl mb-2">💝</p>
+            <p class="text-sm text-pastel-muted">Aún no has guardado juguetes favoritos. Toca el corazón en cualquier producto para guardarlo aquí.</p>
+          </div>
+        `;
+      } else {
+        const favProducts = products.filter(p => wishlist.includes(p.id));
+        container.innerHTML = favProducts.map(p => `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-pastel-bg">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl ${p.bgColor} flex items-center justify-center overflow-hidden">
+                <div class="scale-[0.38]">${p.svg}</div>
+              </div>
+              <div>
+                <h4 class="font-display font-bold text-sm text-pastel-text">${p.name}</h4>
+                <p class="text-xs font-bold text-pastel-salmonDark">${formatPrice(p.price)}</p>
+              </div>
+            </div>
+            <button onclick="addToCart(${p.id}); closeWishlistModal()" class="px-3.5 py-1.5 rounded-full bg-pastel-salmon text-white text-xs font-bold hover:bg-pastel-salmonDark">
+              Añadir
+            </button>
+          </div>
+        `).join('');
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function closeWishlistModal() {
+      document.getElementById('wishlistModal').classList.add('hidden');
+    }
+
+    // Modal de Vista Rápida Pedagógica
+    function openProductModal(productId) {
+      const p = products.find(item => item.id === productId);
+      if (!p) return;
+
+      const modal = document.getElementById('productModal');
+      const content = document.getElementById('productModalContent');
+
+      content.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2">
+          <div class="${p.bgColor} p-8 flex items-center justify-center relative">
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white text-xs font-bold text-pastel-text shadow-2xs">
+              Edad: ${p.ageLabel}
+            </span>
+            <div class="scale-110">${p.svg}</div>
+          </div>
+          <div class="p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-display font-extrabold text-2xl text-pastel-text leading-tight">${p.name}</h3>
+                <button onclick="closeProductModal()" class="w-8 h-8 rounded-full hover:bg-pastel-pink flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+              <p class="font-display font-extrabold text-2xl text-pastel-salmonDark mt-2">${formatPrice(p.price)}</p>
+              
+              <div class="mt-4 space-y-3 text-sm">
+                <div class="p-3 rounded-2xl bg-pastel-mint/50">
+                  <p class="font-bold text-pastel-text text-xs uppercase tracking-wider mb-1">✨ Beneficio Pedagógico</p>
+                  <p class="text-pastel-text/85 leading-relaxed">${p.benefit}</p>
+                </div>
+                <div class="p-3 rounded-2xl bg-pastel-yellow/60">
+                  <p class="font-bold text-pastel-text text-xs uppercase tracking-wider mb-1">🌱 Materiales</p>
+                  <p class="text-pastel-text/85">${p.material}</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 flex gap-2.5">
+              <button onclick="addToCart(${p.id}); closeProductModal()" class="flex-grow py-3 rounded-full bg-pastel-salmon hover:bg-pastel-salmonDark text-white font-display font-bold text-sm shadow-sm transition-colors">
+                Añadir al carrito
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+    }
+
+    function closeProductModal() {
+      document.getElementById('productModal').classList.add('hidden');
+    }
+
+    // Cerrar modales al hacer clic fuera
+    window.addEventListener('click', (e) => {
+      const pModal = document.getElementById('productModal');
+      const wModal = document.getElementById('wishlistModal');
+      if (e.target === pModal) closeProductModal();
+      if (e.target === wModal) closeWishlistModal();
+    });
+
+    // Formulario de contacto
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast('¡Mensaje enviado! Te responderemos muy pronto.', '💌');
+    }
+
+    // Menú móvil
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    // Sistema de Toast amigable
+    let toastTimeout;
+    function showToast(message, icon = '✨') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = message;
+      document.getElementById('toastIcon').textContent = icon;
+
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2800);
+    }
+
+    // Inicialización al cargar la ventana
+    window.onload = function() {
+      renderProducts();
+      updateCartUI();
+    };
+  </script>
+</body>
+</html>
