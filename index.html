@@ -366,23 +366,29 @@
             </div>
           </div>
 
-          <form onsubmit="handleContactSubmit(event)" class="bg-white/90 p-6 rounded-3xl shadow-xs space-y-3.5 border border-pastel-pink">
-            <div>
-              <label class="block text-xs font-bold text-pastel-text mb-1">Tu Nombre</label>
-              <input type="text" required placeholder="Ej. Camila Gómez" class="w-full px-4 py-2.5 rounded-xl bg-pastel-bg border border-pastel-pink focus:border-pastel-salmon outline-none text-sm">
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-pastel-text mb-1"> Correo Electrónico </label>
-              <input type="gmail" required placeholder="camilagom777@gmail.com" class="w-full px-4 py-2.5 rounded-xl bg-pastel-bg border border-pastel-pink focus:border-pastel-salmon outline-none text-sm">
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-pastel-text mb-1">Consulta </label>
-              <textarea rows="2" required placeholder="Hola, busco un juguete para un bebé de 1 año..." class="w-full px-4 py-2.5 rounded-xl bg-pastel-bg border border-pastel-pink focus:border-pastel-salmon outline-none text-sm resize-none"></textarea>
-            </div>
-            <button type="submit" class="w-full py-3 rounded-full bg-pastel-salmon hover:bg-pastel-salmonDark text-white font-display font-bold text-sm shadow-xs transition-colors">
-              Enviar Consulta
-            </button>
-          </form>
+         <form action="https://formsubmit.co/leidysandoval777@gmail.com" method="POST" class="bg-white/90 p-6 rounded-3xl shadow-xs space-y-3.5 border border-pastel-pink">
+  <input type="hidden" name="_subject" value="Nueva consulta desde AkiToy">
+  <input type="hidden" name="_captcha" value="false">
+
+  <div>
+    <label class="block text-xs font-bold text-pastel-text mb-1">Tu Nombre</label>
+    <input type="text" name="Nombre" required placeholder="Ej. Camila Gómez" class="w-full px-4 py-2.5 rounded-xl bg-pastel-bg border border-pastel-pink focus:border-pastel-salmon focus:outline-none text-sm">
+  </div>
+
+  <div>
+    <label class="block text-xs font-bold text-pastel-text mb-1">Correo Electrónico</label>
+    <input type="email" name="Correo" required placeholder="camilagom777@gmail.com" class="w-full px-4 py-2.5 rounded-xl bg-pastel-bg border border-pastel-pink focus:border-pastel-salmon focus:outline-none text-sm">
+  </div>
+
+  <div>
+    <label class="block text-xs font-bold text-pastel-text mb-1">Consulta</label>
+    <textarea rows="2" name="Consulta" required placeholder="Hola, busco un juguete para un bebé de 1 año..." class="w-full px-4 py-2.5 rounded-xl bg-pastel-bg border border-pastel-pink focus:border-pastel-salmon focus:outline-none text-sm"></textarea>
+  </div>
+
+  <button type="submit" class="w-full py-3 rounded-full bg-pastel-salmon hover:bg-pastel-salmonDark text-white font-display font-bold text-sm shadow-xs transition-all">
+    Enviar Consulta
+  </button>
+</form>
         </div>
       </div>
     </section>
